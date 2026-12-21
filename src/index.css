@@ -29,12 +29,16 @@ body {
 /* 自定义滚动条样式 (更符合工业风) */
 ::-webkit-scrollbar {
   width: 4px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FFC107; /* 终末地黄 */
+  background: rgba(255, 193, 7, 0.75); /* 终末地黄 */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC107;
 }
 
 /* 装饰性网格背景 */
@@ -147,6 +151,39 @@ input[type="range"]:hover::-webkit-slider-thumb {
 /* 让白天模式下的文字更黑，对比度更高，模仿印刷风格 */
 .light body {
     color: #050505;
+}
+
+/* 白天模式下修复 ARCHIVES (learningData.jsx) 内深色默认文字的可读性 */
+html.light .notes-reader h1 {
+    color: #b45309 !important;
+}
+html.light .notes-reader .text-end-yellow {
+    color: #b45309 !important;
+}
+html.light .notes-reader code {
+    color: #b45309;
+}
+html.light .notes-reader h2,
+html.light .notes-reader h3,
+html.light .notes-reader h4 {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+}
+html.light .notes-reader p,
+html.light .notes-reader li,
+html.light .notes-reader td {
+    color: #374151 !important;
+}
+html.light .notes-reader pre,
+html.light .notes-reader pre code {
+    color: #e5e7eb !important;
+}
+html.light .notes-reader .bg-gray-900 {
+    background-color: #ffffff !important;
+    border-color: #d1d5db !important;
+}
+html.light .notes-reader table tr {
+    border-color: #e5e7eb !important;
 }
 
 /* 增加卡片的立体感阴影 */
