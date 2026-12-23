@@ -13,10 +13,8 @@ import {
   SkipBack,
   SkipForward,
   Github,
-  ChevronLeft,
   ChevronRight,
   BookHeart,
-  ExternalLink,
   Mail,
   Phone,
   Copy,
@@ -25,12 +23,7 @@ import {
 } from 'lucide-react';
 import myAvatar from './assets/lxx.jpg';
 
-import background1 from './assets/project-covers/1-cover.jpg';
-import background2 from './assets/project-covers/2-cover.jpg';
-import background3 from './assets/project-covers/3-cover.jpg';
-import background4 from './assets/project-covers/4-cover.jpg';
-import background5 from './assets/project-covers/5-cover.jpg';
-import background6 from './assets/project-covers/6-cover.jpg';
+import Projects from './components/Projects';
 
 import { wikiData } from './learningData';
 import Playlist from './components/Playlist';
@@ -322,156 +315,6 @@ const Dashboard = ({ lang, theme, onOpenSignalCategory }) => {
           </div>
         </div>
       </div>
-    </div>
-  );
-};
-
-// --- 工程文档数据 ---
-const projectDocs = [
-  {
-    id: 'UE5_GAS学习',
-    title: 'DOC_01',
-    description: '个人关于GAS学习文档总结.',
-    image: background1,
-    link: 'https://bcnqk7n0fhvi.feishu.cn/wiki/Z0yzwHzqhiBILJk7DsocEENknqe',
-    tags: ['Project', 'UE5', 'GAS'],
-  },
-  {
-    id: 'UE5背包系统学习',
-    title: 'DOC_02',
-    description: '个人关于背包系统学习文档总结.',
-    image: background2,
-    link: 'https://bcnqk7n0fhvi.feishu.cn/wiki/HIr7wGWeIim2YgkV33FcjNsEnIe',
-    tags: ['Notes', 'Review', 'Archive'],
-  },
-  {
-    id: '洗牌算法',
-    title: 'DOC_03',
-    description: '关于洗牌算法的总结.',
-    image: background3,
-    link: 'https://bcnqk7n0fhvi.feishu.cn/wiki/D9hBw56Pjioc4ukcU7Mco7eHnrc',
-    tags: ['Project', 'Public Link', 'Read'],
-  },
-  {
-    id: '第三人称锁定',
-    title: 'DOC_04',
-    description: '第三人称模式战斗锁定敌人机制分析.',
-    image: background4,
-    link: 'https://bcnqk7n0fhvi.feishu.cn/wiki/Jf65wtlGsiRIKukPtjGcIxOenGb',
-    tags: ['Draft', 'Feishu', 'Soon'],
-  },
-  {
-    id: 'U3D玩法研究',
-    title: 'DOC_05',
-    description: 'Unity中3D和2D场景下的切换.',
-    image: background5,
-    link: 'https://bcnqk7n0fhvi.feishu.cn/wiki/CxApwr0A4iNVaAkxJqccplOInQc',
-    tags: ['Draft', 'Archive', 'Soon'],
-  },
-  {
-    id: 'placeholder-06',
-    title: 'DOC_06',
-    description: 'Reserved slot for notes, reviews, or learning logs.',
-    image: background6,
-    link: '#',
-    tags: ['Draft', 'Notes', 'Soon'],
-  },
-];
-
-const Projects = () => {
-  const scrollerRef = useRef(null);
-
-  const scrollProjects = (direction) => {
-    if (!scrollerRef.current) return;
-    const firstCard = scrollerRef.current.querySelector('a');
-    const gap = 16;
-    const distance = firstCard ? firstCard.offsetWidth + gap : scrollerRef.current.clientWidth;
-
-    scrollerRef.current.scrollBy({
-      left: direction * distance,
-      behavior: 'smooth',
-    });
-  };
-
-  return (
-    <div className="relative h-[70vh]">
-      <button
-        type="button"
-        onClick={() => scrollProjects(-1)}
-        className="absolute left-0 top-1/2 z-20 hidden h-12 w-10 -translate-y-1/2 items-center justify-center border border-end-yellow/70 bg-black/70 text-end-yellow backdrop-blur-md transition-all hover:bg-end-yellow hover:text-black md:flex"
-        aria-label="Previous projects"
-      >
-        <ChevronLeft size={22} />
-      </button>
-
-      <div
-        ref={scrollerRef}
-        className="flex h-full gap-4 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory p-2 md:px-12 custom-scrollbar"
-      >
-        {projectDocs.map((project, index) => (
-          <Motion.a
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.08 }}
-            key={project.id}
-            href={project.link}
-            target={project.link === '#' ? undefined : '_blank'}
-            rel={project.link === '#' ? undefined : 'noopener noreferrer'}
-            className="group relative flex min-h-[520px] w-full flex-shrink-0 snap-start cursor-pointer flex-col overflow-hidden border border-gray-600 bg-white/5 transition-all hover:border-end-yellow hover:bg-white/10 md:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)] [content-visibility:auto] [contain-intrinsic-size:520px_360px]"
-          >
-            <div className="relative aspect-[1/1] w-full overflow-hidden bg-black/30">
-              <img
-                src={project.image}
-                alt={project.title}
-                loading={index < 3 ? 'eager' : 'lazy'}
-                decoding="async"
-                draggable="false"
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-              <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center border border-end-yellow bg-black/70 text-end-yellow">
-                <ExternalLink size={16} />
-              </div>
-            </div>
-
-            <div className="flex flex-1 flex-col p-5">
-              <div className="mb-3 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="border border-end-yellow/40 px-2 py-0.5 text-[10px] font-mono text-end-yellow">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <h3 className="font-mono text-xl font-bold mb-2 group-hover:text-end-yellow transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-sm leading-relaxed opacity-70">
-                {project.description}
-              </p>
-
-              <div className="mt-auto pt-6">
-                <div className="flex items-center justify-between text-[10px] font-mono opacity-60">
-                  <span>{project.link === '#' ? 'DOCUMENT_SLOT_RESERVED' : 'OPEN_FEISHU_DOCUMENT'}</span>
-                  <span>DOC_{String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <div className="mt-2 h-1 w-full bg-gray-700">
-                  <div className="h-full w-2/3 bg-end-yellow transition-all duration-500 group-hover:w-full"></div>
-                </div>
-              </div>
-            </div>
-          </Motion.a>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        onClick={() => scrollProjects(1)}
-        className="absolute right-0 top-1/2 z-20 hidden h-12 w-10 -translate-y-1/2 items-center justify-center border border-end-yellow/70 bg-black/70 text-end-yellow backdrop-blur-md transition-all hover:bg-end-yellow hover:text-black md:flex"
-        aria-label="Next projects"
-      >
-        <ChevronRight size={22} />
-      </button>
     </div>
   );
 };
