@@ -632,6 +632,7 @@ const Notes = ({ theme }) => {
 };
 
 const playlist = [
+  { title: '物凄い狂っとるフランちゃんが物凄いうた - ななひら', src: 'touhou-flan-nanahira.mp3' },
   { title: 'Idle and the Real', src: 'Idle and the Real-小西利树.mp3' },
   { title: 'Life Will Change', src: 'life goes on-目黑将司.mp3' },
   { title: 'Beneath the Mask', src: 'Lyn - Beneath the Mask -rain-.mp3' },
@@ -639,6 +640,7 @@ const playlist = [
   { title: 'A Sky Full of Stars', src: 'a-sky-full-of-stars.mp3' },
   { title: '母のいた日々', src: 'when-mother-was-there.mp3' },
   { title: '全ての人の魂の詩 -remix-', src: 'aria-of-the-soul-remix.mp3' },
+  { title: 'ただ君に晴れ - ヨルシカ', src: 'yorushika-tada-kimi-ni-hare.mp3' },
 ];
 
 // --- 主应用组件 ---
