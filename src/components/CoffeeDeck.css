@@ -1,0 +1,109 @@
+/* 咖啡沿用同一副叠放卡片和翻页逻辑，只替换照片边饰、说明和控件。 */
+.signal-deck[data-category="coffee"] {
+  --roast: #edc098;
+  --ink: #fff5e3;
+  --muted: #b7a69b;
+}
+[data-theme="light"] .signal-deck[data-category="coffee"] {
+  --roast: #834324;
+  --ink: #382216;
+  --muted: #745f52;
+}
+[data-category="coffee"] .signal-stage::before {
+  background: radial-gradient(ellipse at 50% 53%, var(--tint), transparent 70%);
+  opacity: .35;
+}
+[data-category="coffee"] .signal-stage::after {
+  width: min(98cqh, 99cqw);
+  height: auto;
+  aspect-ratio: 1;
+  mask-image: none;
+  background: none;
+  border-radius: 50%;
+  border: 1px solid var(--roast);
+  box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6px var(--roast);
+  opacity: .27;
+}
+[data-category="coffee"] .signal-card {
+  --outline: none;
+  width: min(55cqw, 66cqh);
+  aspect-ratio: 3 / 4;
+}
+[data-category="coffee"] .signal-open {
+  border-radius: 3.6cqw;
+  background: #f2dec1;
+}
+[data-category="coffee"] .signal-card[data-offset="0"] .signal-open {
+  background: linear-gradient(132deg, #fff5de, var(--tint) 60%, #f9e2bf);
+}
+[data-category="coffee"] .signal-open:focus-visible {
+  outline: 2px solid var(--roast);
+  outline-offset: 4px;
+}
+[data-category="coffee"] .signal-art,
+[data-category="coffee"] .signal-caption {
+  border-radius: 2.9cqw;
+}
+[data-category="coffee"] .signal-caption {
+  padding: 0 6.5cqw 6.8cqw;
+  background: linear-gradient(transparent 53%, #160b050d 60%, #190d07b8 79%, #100904f5);
+  text-shadow: 0 2px 6px #170a0680;
+  color: #fff9f1;
+}
+[data-category="coffee"] .signal-caption::before,
+[data-category="coffee"] .signal-caption::after,
+[data-category="coffee"] .signal-stage .signal-open::after { display: none; }
+[data-category="coffee"] .signal-caption h3 {
+  font: 700 7.8cqw/1.2 Montserrat, Arial, "Microsoft YaHei", sans-serif;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.coffee-flavors {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: 2cqw;
+  font: 500 clamp(11px, 4.1cqw, 21px)/1.35 "Microsoft YaHei", sans-serif;
+  color: #ffeed9;
+}
+.coffee-flavors svg:first-child { color: var(--tint); }
+.coffee-flavors svg:last-child { width: 1.25em; height: 1.25em; margin-left: auto; }
+[data-category="coffee"] .signal-spine {
+  font: 700 3.6cqw var(--mono);
+  color: #fff6e7;
+  text-shadow: 0 1px 5px #180600;
+  letter-spacing: .1em;
+}
+[data-category="coffee"] .signal-step {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--roast);
+  color: var(--roast);
+  border-radius: 50%;
+  clip-path: none;
+  background: transparent;
+}
+[data-category="coffee"] .signal-step:is(:hover, :focus-visible) {
+  color: var(--panel);
+  background: var(--roast);
+}
+[data-category="coffee"] .signal-step::before,
+[data-category="coffee"] .signal-steps button::before { display: none; }
+[data-category="coffee"] .signal-steps { transform: none; }
+.coffee-bean { width: 1.1em; height: 1.1em; flex: none; }
+.signal-steps .coffee-bean {
+  width: 70%;
+  color: var(--muted);
+  opacity: .48;
+  transition: transform .25s, opacity .25s;
+}
+.signal-steps button:is([aria-current], :hover) .coffee-bean {
+  transform: scale(1.32);
+  color: var(--roast);
+  opacity: 1;
+}
+@container signal (max-width: 500px) {
+  [data-category="coffee"] .signal-card { width: min(71cqw, 66cqh); }
+  [data-category="coffee"] .signal-step { width: min(16cqw, 44px); height: auto; aspect-ratio: 1; }
+  [data-category="coffee"] .signal-steps { max-width: 38cqw; }
+}

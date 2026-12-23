@@ -107,7 +107,7 @@ export const SubCategoryIcon = ({ subId, className = 'w-4 h-4' }) => {
 // 2. Endfield 工业风实物占位技术蓝图 (当 item.image 为空时自动渲染)
 // ============================================================================
 
-export const ItemBlueprint = ({ kind, theme = 'dark', code = 'SLOT-01' }) => {
+export const ItemBlueprint = ({ kind, theme = 'dark', code = 'SLOT-01', preview = false }) => {
   const isLight = theme === 'light';
   const strokeMain = isLight ? '#18181b' : '#e4e4e7';
   const strokeMuted = isLight ? '#a1a1aa' : '#52525b';
@@ -318,7 +318,7 @@ export const ItemBlueprint = ({ kind, theme = 'dark', code = 'SLOT-01' }) => {
       </svg>
 
       {/* 底部待上传实拍提示条 */}
-      <div
+      {!preview && <div
         className={`absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-mono tracking-wider ${
           isLight ? 'text-gray-600' : 'text-gray-400'
         }`}
@@ -328,7 +328,7 @@ export const ItemBlueprint = ({ kind, theme = 'dark', code = 'SLOT-01' }) => {
           BLUEPRINT // {code}
         </span>
         <span className="opacity-75">PHOTO SLOT</span>
-      </div>
+      </div>}
     </div>
   );
 };

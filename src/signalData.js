@@ -13,7 +13,8 @@
 //    - 手办:           signalCollections.figures
 //    - 周边:           signalCollections.merch
 // 3. 多角度实拍可使用 `gallery: [{ src: 图1, label: '侧面' }, { src: 图2, label: '后跟' }]`。
-// 4. 当 `image: null` 时，卡片会自动渲染该品类专属的工业蓝图线稿。
+// 4. previewName 为可选的卡片短标题，省略时显示完整名称 name。
+// 5. 当 `image: null` 时，卡片会自动渲染该品类专属的工业蓝图线稿。
 // ============================================================================
 
 // --- 羽毛球实拍图片导入：球拍 ---
@@ -32,9 +33,6 @@ import shoeDf01MaxGoldSide from './assets/badminton/shoes/lining-df01-max-gold-s
 import shoeDf01MaxGoldHeel from './assets/badminton/shoes/lining-df01-max-gold-heel.jpg';
 import shoeVictorA970Side from './assets/badminton/shoes/victor-a970nl-ag-side.jpg';
 import shoeVictorA970Heel from './assets/badminton/shoes/victor-a970nl-ag-heel.jpg';
-
-// --- 羽毛球实拍图片导入：球 ---
-import shuttleRslHangyu from './assets/badminton/shuttles/rsl-classic-ultimate-hangyu.jpg';
 
 // --- 咖啡实拍图片导入（11 张） ---
 import coffeeEmptyBagsWall from './assets/coffee/coffee-empty-bags-wall.jpg';
@@ -172,7 +170,7 @@ export const SIGNAL_CATEGORIES = [
 ];
 
 // ============================================================================
-// 状态标签映射（用于卡片右上角状态胶囊样式）
+// 详情照片上的状态标签
 // statusType 可选：'active' (黄色高亮) | 'display' (青色高亮) | 'template' (虚线示例) | 'archive' (中性灰)
 // ============================================================================
 export const STATUS_STYLES = {
@@ -209,6 +207,7 @@ export const signalCollections = {
         id: 'rkt-astrox-100zz-va',
         code: 'RKT-01',
         name: 'YONEX 天斧 100ZZ VA',
+        previewName: '天斧 100ZZ VA',
         enName: 'ASTROX 100ZZ VA // VIKTOR AXELSEN ED.',
         brand: 'YONEX // ASTROX SERIES',
         status: '主力服役',
@@ -233,6 +232,8 @@ export const signalCollections = {
         id: 'rkt-astrox-88d-pro-2nd-cba',
         code: 'RKT-02',
         name: 'YONEX 天斧 88D Pro 二代 · 国羽配色',
+        previewName: '天斧 88D Pro · 国羽',
+        previewPosition: 'left center',
         enName: 'ASTROX 88D PRO (2ND GEN) // CHINA TEAM ED.',
         brand: 'YONEX // ASTROX SERIES',
         status: '空拍收藏',
@@ -257,6 +258,7 @@ export const signalCollections = {
         id: 'rkt-astrox-88d-pro-2nd',
         code: 'RKT-03',
         name: 'YONEX 天斧 88D Pro 二代',
+        previewName: '天斧 88D Pro 二代',
         enName: 'ASTROX 88D PRO (2ND GEN) // CAMEL GOLD',
         brand: 'YONEX // ASTROX SERIES',
         status: '主力服役',
@@ -281,6 +283,7 @@ export const signalCollections = {
         id: 'rkt-astrox-88-pro-3rd',
         code: 'RKT-04',
         name: 'YONEX 天斧 88 Pro 三代',
+        previewName: '天斧 88 Pro 三代',
         enName: 'ASTROX 88 PRO (3RD GEN) // BLACK-SILVER',
         brand: 'YONEX // ASTROX SERIES',
         status: '空拍待线',
@@ -305,6 +308,7 @@ export const signalCollections = {
         id: 'rkt-victor-thruster-f',
         code: 'RKT-05',
         name: 'VICTOR 突击 隼 (黑金隼)',
+        previewName: '突击 隼 · 黑金',
         enName: 'VICTOR THRUSTER F // BLACK GOLD FALCON',
         brand: 'VICTOR // THRUSTER SERIES',
         status: '主力服役',
@@ -333,6 +337,7 @@ export const signalCollections = {
         id: 'shoe-lining-df01-max-joker',
         code: 'SHOE-01',
         name: '李宁 刀锋 MAX · JOKER',
+        previewName: '刀锋 MAX · JOKER',
         enName: 'LI-NING DF-01 MAX // JOKER ROYAL FLUSH',
         brand: 'LI-NING // BLADEX MAX',
         status: '主力战靴',
@@ -355,12 +360,13 @@ export const signalCollections = {
         ],
         summary: '与主页 Persona 5 完美契合的刀锋 MAX JOKER 配色，后跟 10-J-Q-K-A 扑克徽标细节拉满。',
         notes:
-          '点击图片右下角或详情图缩略图可切换「侧面视角」与「后跟扑克细节」。刀锋 MAX 搭载前掌 BOUNSE+ 与后跟䨻缓震 + PROBAR LOC 碳纤维抗扭板，兼具顶级包裹保护与启动响应。',
+          '点击预览图左上角的短线或详情图下方的缩略图可切换「侧面视角」与「后跟扑克细节」。刀锋 MAX 搭载前掌 BOUNSE+ 与后跟䨻缓震 + PROBAR LOC 碳纤维抗扭板，兼具顶级包裹保护与启动响应。',
       },
       {
         id: 'shoe-lining-df01-pro-hangzhou',
         code: 'SHOE-02',
         name: '李宁 刀锋 PRO · 杭州城市限定',
+        previewName: '刀锋 PRO · 杭州限定',
         enName: 'LI-NING DF-01 PRO // HANG ZHOU CITY ED.',
         brand: 'LI-NING // CITY LIMITED',
         status: '限定轮换',
@@ -389,6 +395,7 @@ export const signalCollections = {
         id: 'shoe-lining-df01-max-gold',
         code: 'SHOE-03',
         name: '李宁 刀锋 MAX · 白金鎏金',
+        previewName: '刀锋 MAX · 白金鎏金',
         enName: 'LI-NING DF-01 MAX // WHITE GOLD EDITION',
         brand: 'LI-NING // BLADEX MAX',
         status: '主力轮换',
@@ -417,6 +424,7 @@ export const signalCollections = {
         id: 'shoe-victor-a970nl-ag',
         code: 'SHOE-04',
         name: 'VICTOR 威克多 A970NL',
+        previewName: 'A970NL',
         enName: 'VICTOR A970 NITROLITE // WHITE-BROOK GREEN',
         brand: 'VICTOR // ALL-AROUND',
         status: '主力轮换',
@@ -443,33 +451,7 @@ export const signalCollections = {
       },
     ],
 
-    // -------------------- 羽毛球 -> 球 (实拍口粮球阵列) --------------------
-    shuttles: [
-      {
-        id: 'sht-rsl-hangyu-set',
-        code: 'SHT-01',
-        name: 'RSL 亚狮龙 & 航宇 实战口粮球',
-        enName: 'RSL CLASSIC / ULTIMATE & HANGYU',
-        brand: 'RSL // HANGYU SHUTTLES',
-        status: '常备口粮',
-        statusEn: 'DAILY STOCK',
-        statusType: 'active',
-        image: shuttleRslHangyu,
-        imageFit: 'contain',
-        rating: 9.2,
-        acquired: '2026',
-        tags: ['亚狮龙Classic', '亚狮龙Ultimate', '航宇', 'P5应援棒'],
-        specs: [
-          { label: '主力球款', value: 'RSL Classic Tourney (黑绿)' },
-          { label: '进阶球款', value: 'RSL Ultimate (金筒)' },
-          { label: '日常口粮', value: '航宇 HANGYU 白筒' },
-          { label: '彩蛋合照', value: '附 Persona Live Tour 应援棒' },
-        ],
-        summary: '亚狮龙 Classic Tourney、Ultimate 金筒与航宇球筒库存阵列，兼顾高强度对抗与日常练球。',
-        notes:
-          '黑绿筒 RSL Classic 与金筒 Ultimate 飞行稳定、击球音色清脆，搭配三筒航宇作为日常多球与拉练口粮（下方两支 Persona Live Tour 红蓝应援棒仪式感满分）。',
-      },
-    ],
+    shuttles: [],
 
     // -------------------- 羽毛球 -> 手胶 (待补实拍) --------------------
     grips: [
@@ -477,6 +459,7 @@ export const signalCollections = {
         id: 'grp-slot-01',
         code: 'GRP-01',
         name: '常用纯白吸汗手胶 · 待填入型号',
+        previewName: '纯白吸汗手胶',
         enName: 'WHITE TACTILE OVERGRIP [SLOT]',
         brand: 'BRAND // YONEX AC102 / VICTOR',
         status: '待补型号',
@@ -506,6 +489,10 @@ export const signalCollections = {
       id: 'cof-empty-bags-wall',
       code: 'COF-01',
       name: '卢布朗咖啡豆空袋赏味墙',
+      previewName: '卢布朗赏味墙',
+      previewNotes: '乔治队长 · 辛鹿 · BROW',
+      previewTint: '#ecc58a',
+      previewPosition: 'center 47%',
       enName: 'LEBLANC EMPTY BAG ARCHIVE // COLLECTION',
       brand: 'ARCHIVE // MULTI-ROASTER WALL',
       status: '赏味合集',
@@ -530,6 +517,9 @@ export const signalCollections = {
       id: 'cof-george-cherry-lee-soe',
       code: 'COF-02',
       name: '乔治队长 · CHERRY LEE SOE',
+      previewName: 'CHERRY LEE SOE',
+      previewTint: '#ff9998',
+      previewPosition: 'center 53%',
       enName: 'CAPTAIN GEORGE // KOBA ETHIOPIA GEISHA 1931',
       brand: 'CAPTAIN GEORGE // FLAVOR MUSEUM',
       status: '高分回购',
@@ -554,6 +544,10 @@ export const signalCollections = {
       id: 'cof-george-warthog-blend',
       code: 'COF-03',
       name: '乔治队长 · NO.03 疣猪拼配',
+      previewName: 'NO.03 疣猪拼配',
+      previewNotes: '黄油 · 坚果 · 黑巧',
+      previewTint: '#c8b4ff',
+      previewPosition: 'center 49%',
       enName: 'CAPTAIN GEORGE // NO.03 WARTHOG BLEND',
       brand: 'CAPTAIN GEORGE // ESPRESSO',
       status: '意式主力',
@@ -578,6 +572,9 @@ export const signalCollections = {
       id: 'cof-lumos-espresso-blend',
       code: 'COF-04',
       name: '如光咖啡 · 光 意式拼配',
+      previewName: '光 · 意式拼配',
+      previewTint: '#efe1ad',
+      previewPosition: 'center 55%',
       enName: 'LUMOS COFFEE ROASTERS // ESPRESSO BLEND',
       brand: 'LUMOS COFFEE // SINCE 2015',
       status: '均衡口粮',
@@ -602,6 +599,9 @@ export const signalCollections = {
       id: 'cof-sinloy-lychee-geisha-natural',
       code: 'COF-05',
       name: '辛鹿臻选 · 糖心荔枝 瑰夏 SOE (日晒)',
+      previewName: '糖心荔枝 · 日晒',
+      previewTint: '#f59780',
+      previewPosition: 'center 70%',
       enName: 'SINLOY PRO // LYCHEE GEISHA SOE (NATURAL)',
       brand: 'SINLOY PRO // NOVASHIELD',
       status: '鲜盾单条',
@@ -626,6 +626,9 @@ export const signalCollections = {
       id: 'cof-sinloy-lychee-geisha-washed',
       code: 'COF-06',
       name: '辛鹿臻选 · 糖心荔枝 瑰夏 SOE (水洗)',
+      previewName: '糖心荔枝 · 水洗',
+      previewTint: '#f5d16c',
+      previewPosition: 'center 65%',
       enName: 'SINLOY PRO // LYCHEE GEISHA SOE (WASHED)',
       brand: 'SINLOY PRO // NOVASHIELD',
       status: '鲜盾单条',
@@ -650,6 +653,9 @@ export const signalCollections = {
       id: 'cof-sinloy-lychee-geisha-honey',
       code: 'COF-07',
       name: '辛鹿臻选 · 糖心荔枝 瑰夏 SOE (蜜处理)',
+      previewName: '糖心荔枝 · 蜜处理',
+      previewTint: '#d9a0ed',
+      previewPosition: 'center 66%',
       enName: 'SINLOY PRO // LYCHEE GEISHA SOE (HONEY)',
       brand: 'SINLOY PRO // NOVASHIELD',
       status: '鲜盾单条',
@@ -674,6 +680,9 @@ export const signalCollections = {
       id: 'cof-sinloy-grape-rwanda',
       code: 'COF-08',
       name: '辛鹿臻选 · 糖心葡萄 SOE 卢旺达',
+      previewName: '糖心葡萄 · 卢旺达',
+      previewTint: '#eba7bf',
+      previewPosition: 'center 65%',
       enName: 'SINLOY PRO // GRAPE SOE RWANDA',
       brand: 'SINLOY PRO // NOVASHIELD',
       status: '鲜盾单条',
@@ -698,6 +707,9 @@ export const signalCollections = {
       id: 'cof-sinloy-2026-hambela-pro',
       code: 'COF-09',
       name: '辛鹿臻选 · 2026 花魁 Pro',
+      previewName: '2026 花魁 Pro',
+      previewTint: '#ff955f',
+      previewPosition: 'center 50%',
       enName: 'SINLOY PRO // 2026 HAMBELA PRO',
       brand: 'SINLOY PRO // 2026 NEW CROP',
       status: '2026新季',
@@ -722,6 +734,9 @@ export const signalCollections = {
       id: 'cof-sinloy-2026-hambela-max',
       code: 'COF-10',
       name: '辛鹿臻选 · 2026 花魁 Max',
+      previewName: '2026 花魁 Max',
+      previewTint: '#ff955f',
+      previewPosition: 'center 69%',
       enName: 'SINLOY PRO // 2026 HAMBELA MAX',
       brand: 'SINLOY PRO // 2026 NEW CROP',
       status: '2026新季',
@@ -746,6 +761,9 @@ export const signalCollections = {
       id: 'cof-sinloy-2026-huaye-washed',
       code: 'COF-11',
       name: '辛鹿臻选 · 2026【双冠军】花野',
+      previewName: '2026 双冠军 · 花野',
+      previewTint: '#ffc2c0',
+      previewPosition: 'center 38%',
       enName: 'SINLOY RESERVE // 2026 TOH HUAYE WASHED',
       brand: 'SINLOY RESERVE // AFRICA TOH',
       status: '极浅竞标',
@@ -774,6 +792,7 @@ export const signalCollections = {
       id: 'fig-slot-01',
       code: 'FIG-01',
       name: '主力比例手办 · 待填入藏品',
+      previewName: '比例手办',
       enName: 'SCALE FIGURE COLLECTION [SLOT]',
       brand: 'MAKER // GSC / ALTER / APEX',
       status: '柜中展示',
@@ -798,6 +817,7 @@ export const signalCollections = {
       id: 'fig-slot-02',
       code: 'FIG-02',
       name: '粘土人 / 桌面景品 · 待填入藏品',
+      previewName: '粘土人 / 桌面景品',
       enName: 'DESK COLLECTIBLE [SLOT]',
       brand: 'MAKER // MINIATURE SERIES',
       status: '桌面常驻',
@@ -826,6 +846,7 @@ export const signalCollections = {
       id: 'mrc-slot-01',
       code: 'MRC-01',
       name: '徽章与亚克力立牌 · 待填入谷子',
+      previewName: '徽章与亚克力立牌',
       enName: 'BADGE & ACRYLIC ARCHIVE [SLOT]',
       brand: 'SERIES // OFFICIAL GOODS',
       status: '谷子收藏',
@@ -850,6 +871,7 @@ export const signalCollections = {
       id: 'mrc-slot-02',
       code: 'MRC-02',
       name: '设定集 / 原声黑胶唱片 · 待填入藏品',
+      previewName: '设定集 / 原声黑胶',
       enName: 'ARTBOOK & OST VINYL [SLOT]',
       brand: 'EDITION // COLLECTOR PRINT',
       status: '珍藏槽位',

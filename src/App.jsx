@@ -974,7 +974,9 @@ export default function App() {
 
         {/* 内容显示区域 - 构筑主义边框 (Corner Brackets) */}
         <section
-          className={`flex-1 min-w-0 min-h-0 p-4 md:p-8 relative overflow-hidden flex flex-col backdrop-blur-sm transition-colors duration-500 ${
+          className={`flex-1 min-w-0 min-h-0 relative overflow-hidden flex flex-col backdrop-blur-sm transition-colors duration-500 ${
+            activeTab === 'signal' ? 'px-3 pb-3 pt-1 md:px-8 md:pb-6 md:pt-3' : 'p-4 md:p-8'
+          } ${
             theme === 'light' ? 'bg-white/45' : 'bg-white/[0.03]'
           }`}
         >
@@ -1002,7 +1004,9 @@ export default function App() {
 
           {/* 顶部中央动态模块指示器 */}
           <div
-            className={`absolute top-0 left-1/2 transform -translate-x-1/2 flex items-center gap-2 pt-1.5 opacity-55 pointer-events-none ${
+            className={`absolute top-0 left-1/2 transform -translate-x-1/2 items-center gap-2 pt-1.5 opacity-55 pointer-events-none ${
+              activeTab === 'signal' ? 'hidden' : 'flex'
+            } ${
               theme === 'light' ? 'text-black' : 'text-white'
             }`}
           >
@@ -1020,7 +1024,7 @@ export default function App() {
               animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, x: -16, filter: 'blur(6px)' }}
               transition={{ duration: 0.25 }}
-              className="flex-1 min-h-0 w-full pt-4 flex flex-col"
+              className={`flex-1 min-h-0 w-full flex flex-col ${activeTab === 'signal' ? '' : 'pt-4'}`}
             >
               {activeTab === 'home' && (
                 <Dashboard
