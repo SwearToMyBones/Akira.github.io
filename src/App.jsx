@@ -631,6 +631,16 @@ const Notes = ({ theme }) => {
   );
 };
 
+const playlist = [
+  { title: 'Idle and the Real', src: 'Idle and the Real-小西利树.mp3' },
+  { title: 'Life Will Change', src: 'life goes on-目黑将司.mp3' },
+  { title: 'Beneath the Mask', src: 'Lyn - Beneath the Mask -rain-.mp3' },
+  { title: 'Prime Time Golden Hour Show', src: 'prime-time-golden-hour-show.mp3' },
+  { title: 'A Sky Full of Stars', src: 'a-sky-full-of-stars.mp3' },
+  { title: '母のいた日々', src: 'when-mother-was-there.mp3' },
+  { title: '全ての人の魂の詩 -remix-', src: 'aria-of-the-soul-remix.mp3' },
+];
+
 // --- 主应用组件 ---
 export default function App() {
   const [theme, setTheme] = useState('dark');
@@ -640,19 +650,15 @@ export default function App() {
   const [time, setTime] = useState(new Date());
 
   const [volume, setVolume] = useState(0.3);
-  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [playback, setPlayback] = useState('playing');
+  const audioPlaying = playback === 'playing';
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const audioRef = useRef(null);
   const titleRef = useRef(null);
   const titleContainerRef = useRef(null);
   const [titleOverflow, setTitleOverflow] = useState(false);
 
-  // 🎵 歌单
-  const playlist = [
-    { title: 'Idle and the Real', src: 'Idle and the Real-小西利树.mp3' },
-    { title: 'Life Will Change', src: 'life goes on-目黑将司.mp3' },
-    { title: 'Beneath the Mask', src: 'Lyn - Beneath the Mask -rain-.mp3' },
-  ];
+  const currentSong = playlist[currentSongIndex];
 
   const playNext = () => {
     setCurrentSongIndex((prev) => (prev + 1) % playlist.length);
@@ -663,43 +669,33 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (audioPlaying && audioRef.current) {
-      setTimeout(() => audioRef.current.play(), 50);
-    }
-  }, [currentSongIndex]);
-
-  useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = volume;
     }
   }, [volume]);
 
-  // 进入网页自动播放
+  // 自动播放受限时，等第一次交互再播放。手动暂停后切歌保持暂停。
   useEffect(() => {
-    const tryAutoPlay = () => {
-      if (audioRef.current) {
-        audioRef.current.volume = volume;
-        audioRef.current
-          .play()
-          .then(() => {
-            setAudioPlaying(true);
-          })
-          .catch(() => {
-            const resume = () => {
-              if (audioRef.current) {
-                audioRef.current.play().then(() => setAudioPlaying(true)).catch(() => {});
-              }
-              document.removeEventListener('click', resume);
-              document.removeEventListener('keydown', resume);
-            };
-            document.addEventListener('click', resume, { once: true });
-            document.addEventListener('keydown', resume, { once: true });
-          });
-      }
-    };
-    const t = setTimeout(tryAutoPlay, 300);
-    return () => clearTimeout(t);
-  }, []);
+    const audio = audioRef.current;
+    if (playback === 'blocked') {
+      const resume = () => setPlayback('playing');
+      document.addEventListener('click', resume);
+      document.addEventListener('keydown', resume);
+      return () => {
+        document.removeEventListener('click', resume);
+        document.removeEventListener('keydown', resume);
+      };
+    }
+    if (playback === 'paused') {
+      audio.pause();
+      return;
+    }
+    let cancelled = false;
+    audio.play().catch(error => {
+      if (!cancelled) setPlayback(error.name === 'NotAllowedError' ? 'blocked' : 'paused');
+    });
+    return () => { cancelled = true; };
+  }, [currentSongIndex, playback]);
 
   // 检测歌名是否溢出，决定是否启用滚动动画
   useEffect(() => {
@@ -846,11 +842,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  if (audioPlaying) audioRef.current.pause();
-                  else audioRef.current.play();
-                  setAudioPlaying(!audioPlaying);
-                }}
+                onClick={() => setPlayback(audioPlaying ? 'paused' : 'playing')}
                 className="hover:text-end-yellow transition-colors"
                 aria-label={audioPlaying ? 'Pause music' : 'Play music'}
               >
@@ -870,8 +862,9 @@ export default function App() {
               </button>
             </div>
 
-            <div ref={titleContainerRef} className="w-24 overflow-hidden hidden lg:block">
+            <div ref={titleContainerRef} title={currentSong.title} className="w-24 overflow-hidden hidden lg:block">
               <div
+                key={currentSong.src}
                 ref={titleRef}
                 className={`text-[10px] font-mono text-end-yellow whitespace-nowrap inline-block ${
                   titleOverflow ? 'animate-marquee' : ''
@@ -880,12 +873,12 @@ export default function App() {
                   titleOverflow
                     ? {
                         '--scroll-distance': `calc(-100% + 6rem - 8px)`,
-                        '--marquee-duration': `${Math.max(playlist[currentSongIndex].title.length * 0.35, 4)}s`,
+                        '--marquee-duration': `${Math.max(currentSong.title.length * 0.35, 4)}s`,
                       }
                     : {}
                 }
               >
-                {audioPlaying ? `>> PLAYING: ${playlist[currentSongIndex].title}` : '>> PAUSED'}
+                {audioPlaying ? `>> PLAYING: ${currentSong.title}` : '>> PAUSED'}
               </div>
             </div>
 
@@ -1048,7 +1041,7 @@ export default function App() {
         </section>
       </main>
 
-      <audio ref={audioRef} src={playlist[currentSongIndex].src} onEnded={playNext} autoPlay preload="auto" />
+      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}${currentSong.src}`} onEnded={playNext} preload="auto" />
     </div>
   );
 }
