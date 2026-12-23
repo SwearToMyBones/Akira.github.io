@@ -33,6 +33,7 @@ import background5 from './assets/project-covers/5-cover.jpg';
 import background6 from './assets/project-covers/6-cover.jpg';
 
 import { wikiData } from './learningData';
+import Playlist from './components/Playlist';
 import SignalSection from './components/SignalSection';
 import { SIGNAL_CATEGORIES } from './signalData';
 import { CategoryIcon } from './components/SignalBlueprints';
@@ -632,7 +633,7 @@ const Notes = ({ theme }) => {
 };
 
 const playlist = [
-  { title: '物凄い狂っとるフランちゃんが物凄いうた - ななひら', src: 'touhou-flan-nanahira.mp3' },
+  { title: '物凄い狂っとるフランちゃんが物凄いうた', artist: 'ななひら', src: 'touhou-flan-nanahira.mp3' },
   { title: 'Idle and the Real', src: 'Idle and the Real-小西利树.mp3' },
   { title: 'Life Will Change', src: 'life goes on-目黑将司.mp3' },
   { title: 'Beneath the Mask', src: 'Lyn - Beneath the Mask -rain-.mp3' },
@@ -640,7 +641,7 @@ const playlist = [
   { title: 'A Sky Full of Stars', src: 'a-sky-full-of-stars.mp3' },
   { title: '母のいた日々', src: 'when-mother-was-there.mp3' },
   { title: '全ての人の魂の詩 -remix-', src: 'aria-of-the-soul-remix.mp3' },
-  { title: 'ただ君に晴れ - ヨルシカ', src: 'yorushika-tada-kimi-ni-hare.mp3' },
+  { title: 'ただ君に晴れ', artist: 'ヨルシカ', src: 'yorushika-tada-kimi-ni-hare.mp3' },
 ];
 
 // --- 主应用组件 ---
@@ -661,6 +662,7 @@ export default function App() {
   const [titleOverflow, setTitleOverflow] = useState(false);
 
   const currentSong = playlist[currentSongIndex];
+  const songTitle = [currentSong.title, currentSong.artist].filter(Boolean).join(' - ');
 
   const playNext = () => {
     setCurrentSongIndex((prev) => (prev + 1) % playlist.length);
@@ -680,7 +682,9 @@ export default function App() {
   useEffect(() => {
     const audio = audioRef.current;
     if (playback === 'blocked') {
-      const resume = () => setPlayback('playing');
+      const resume = (event) => {
+        if (!event.target.closest?.('[data-playlist]')) setPlayback('playing');
+      };
       document.addEventListener('click', resume);
       document.addEventListener('keydown', resume);
       return () => {
@@ -799,7 +803,7 @@ export default function App() {
 
         <div className="flex items-center gap-4">
           <span
-            className={`font-mono text-sm tracking-widest hidden md:inline transition-colors duration-500 ${
+            className={`font-mono text-sm tracking-widest hidden md:inline whitespace-nowrap transition-colors duration-500 ${
               theme === 'light' ? 'text-gray-700' : 'text-gray-300'
             }`}
           >
@@ -808,13 +812,13 @@ export default function App() {
           </span>
         </div>
 
-        <div className={`hidden md:flex gap-1 opacity-50 ${theme === 'light' ? 'text-black' : 'text-white'}`}>
+        <div className={`hidden md:flex gap-1 min-w-0 mx-4 overflow-hidden opacity-50 ${theme === 'light' ? 'text-black' : 'text-white'}`}>
           {[...Array(5)].map((_, i) => (
             <div key={i} className={`h-1 w-8 ${i === 2 ? 'bg-end-yellow' : 'bg-current'}`} />
           ))}
         </div>
 
-        <div className="flex items-center gap-4 md:gap-5 font-mono text-xs">
+        <div className="flex items-center gap-2 min-[360px]:gap-4 md:gap-5 font-mono text-xs shrink-0">
           <span className="hidden md:inline opacity-70">{time.toLocaleTimeString()} UTC+8</span>
 
           <button
@@ -829,7 +833,7 @@ export default function App() {
 
           {/* 播放器组件 */}
           <div
-            className={`flex items-center gap-3 md:gap-4 border-l border-r px-3 md:px-4 h-8 ${
+            className={`flex items-center gap-2 min-[360px]:gap-3 md:gap-4 border-l border-r px-2 min-[360px]:px-3 md:px-4 h-8 ${
               theme === 'light' ? 'border-gray-300' : 'border-gray-600/50'
             }`}
           >
@@ -864,7 +868,7 @@ export default function App() {
               </button>
             </div>
 
-            <div ref={titleContainerRef} title={currentSong.title} className="w-24 overflow-hidden hidden lg:block">
+            <div ref={titleContainerRef} title={songTitle} className="w-24 overflow-hidden hidden lg:block">
               <div
                 key={currentSong.src}
                 ref={titleRef}
@@ -875,14 +879,25 @@ export default function App() {
                   titleOverflow
                     ? {
                         '--scroll-distance': `calc(-100% + 6rem - 8px)`,
-                        '--marquee-duration': `${Math.max(currentSong.title.length * 0.35, 4)}s`,
+                        '--marquee-duration': `${Math.max(songTitle.length * 0.35, 4)}s`,
                       }
                     : {}
                 }
               >
-                {audioPlaying ? `>> PLAYING: ${currentSong.title}` : '>> PAUSED'}
+                {audioPlaying ? `>> PLAYING: ${songTitle}` : '>> PAUSED'}
               </div>
             </div>
+
+            <Playlist
+              tracks={playlist}
+              currentIndex={currentSongIndex}
+              playing={audioPlaying}
+              lang={lang}
+              onSelect={(index) => {
+                setCurrentSongIndex(index);
+                setPlayback('playing');
+              }}
+            />
 
             <div className="flex items-center gap-2 group">
               <div className="text-gray-400 group-hover:text-end-yellow transition-colors">

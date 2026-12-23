@@ -66,6 +66,10 @@ body {
 
 /* --- Endfield 风格音量滑块 --- */
 
+@keyframes equalizer {
+  to { transform: scaleY(0.3); }
+}
+
 /* 去掉默认样式 */
 input[type="range"] {
   -webkit-appearance: none;
