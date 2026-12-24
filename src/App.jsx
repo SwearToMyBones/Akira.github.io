@@ -475,16 +475,17 @@ const Notes = ({ theme }) => {
   );
 };
 
+// Keep the playlist durations here so opening it never downloads the other tracks.
 const playlist = [
-  { title: '物凄い狂っとるフランちゃんが物凄いうた', artist: 'ななひら', src: 'touhou-flan-nanahira.mp3' },
-  { title: 'Idle and the Real', src: 'Idle and the Real-小西利树.mp3' },
-  { title: 'Life Will Change', src: 'life goes on-目黑将司.mp3' },
-  { title: 'Beneath the Mask', src: 'Lyn - Beneath the Mask -rain-.mp3' },
-  { title: 'Prime Time Golden Hour Show', src: 'prime-time-golden-hour-show.mp3' },
-  { title: 'A Sky Full of Stars', src: 'a-sky-full-of-stars.mp3' },
-  { title: '母のいた日々', src: 'when-mother-was-there.mp3' },
-  { title: '全ての人の魂の詩 -remix-', src: 'aria-of-the-soul-remix.mp3' },
-  { title: 'ただ君に晴れ', artist: 'ヨルシカ', src: 'yorushika-tada-kimi-ni-hare.mp3' },
+  { title: '物凄い狂っとるフランちゃんが物凄いうた', artist: 'ななひら', seconds: 275, src: 'touhou-flan-nanahira.mp3' },
+  { title: 'Idle and the Real', seconds: 362, src: 'Idle and the Real-小西利树.mp3' },
+  { title: 'Life Will Change', seconds: 151, src: 'life goes on-目黑将司.mp3' },
+  { title: 'Beneath the Mask', seconds: 278, src: 'Lyn - Beneath the Mask -rain-.mp3' },
+  { title: 'Prime Time Golden Hour Show', seconds: 185, src: 'prime-time-golden-hour-show.mp3' },
+  { title: 'A Sky Full of Stars', seconds: 320, src: 'a-sky-full-of-stars.mp3' },
+  { title: '母のいた日々', seconds: 235, src: 'when-mother-was-there.mp3' },
+  { title: '全ての人の魂の詩 -remix-', seconds: 76, src: 'aria-of-the-soul-remix.mp3' },
+  { title: 'ただ君に晴れ', artist: 'ヨルシカ', seconds: 199, src: 'yorushika-tada-kimi-ni-hare.mp3' },
 ];
 
 // --- 主应用组件 ---
@@ -498,6 +499,8 @@ export default function App() {
   const [volume, setVolume] = useState(0.3);
   const [playback, setPlayback] = useState('playing');
   const audioPlaying = playback === 'playing';
+  const [repeatOne, setRepeatOne] = useState(false);
+  const togglePlayback = () => setPlayback(audioPlaying ? 'paused' : 'playing');
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const audioRef = useRef(null);
   const titleRef = useRef(null);
@@ -691,7 +694,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setPlayback(audioPlaying ? 'paused' : 'playing')}
+                onClick={togglePlayback}
                 className="hover:text-end-yellow transition-colors"
                 aria-label={audioPlaying ? 'Pause music' : 'Play music'}
               >
@@ -736,6 +739,12 @@ export default function App() {
               currentIndex={currentSongIndex}
               playing={audioPlaying}
               lang={lang}
+              audioRef={audioRef}
+              onPlayPause={togglePlayback}
+              onPrevious={playPrev}
+              onNext={playNext}
+              repeatOne={repeatOne}
+              onRepeat={() => setRepeatOne(value => !value)}
               onSelect={(index) => {
                 setCurrentSongIndex(index);
                 setPlayback('playing');
@@ -901,7 +910,7 @@ export default function App() {
         </section>
       </main>
 
-      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}${currentSong.src}`} onEnded={playNext} preload="auto" />
+      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}${currentSong.src}`} loop={repeatOne} onEnded={playNext} preload="auto" />
     </div>
   );
 }
